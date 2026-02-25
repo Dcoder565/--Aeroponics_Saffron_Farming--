@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Saffron Aeroponics Control System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css" />
+    <meta property="og:image" content="https://bolt.new/static/og_default.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
+</head>
+  <body>
+    <div class="app-container" id="appContainer">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <i class="fas fa-leaf"></i>
+          <h2>Saffron Aeroponics</h2>
+        </div>
+        <nav class="sidebar-nav">
+          <a href="#dashboard" class="nav-item active" data-page="dashboard">
+            <i class="fas fa-chart-line"></i>
+            <span>Dashboard</span>
+          </a>
+          <a href="#device-control" class="nav-item" data-page="device-control">
+            <i class="fas fa-sliders-h"></i>
+            <span>Device Control</span>
+          </a>
+          <a href="#automation" class="nav-item" data-page="automation">
+            <i class="fas fa-robot"></i>
+            <span>Automation Rules</span>
+          </a>
+          <a href="#analytics" class="nav-item" data-page="analytics">
+            <i class="fas fa-chart-bar"></i>
+            <span>Data Analytics</span>
+          </a>
+          <a href="#alerts" class="nav-item" data-page="alerts">
+            <i class="fas fa-bell"></i>
+            <span>Alerts</span>
+          </a>
+          <a href="#logout" class="nav-item logout-item" data-page="login">
+            <i class="fas fa-sign-out-alt"></i>
+            <span>Logout</span>
+          </a>
+        </nav>
+      </aside>
+
+      <div class="main-content">
+        <header class="top-nav">
+          <button class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+          </button>
+          <h1 class="page-title" id="pageTitle">Dashboard</h1>
+          <div class="user-profile">
+            <i class="fas fa-user-circle"></i>
+            <span>Admin</span>
+          </div>
+        </header>
+
+        <main class="content" id="mainContent">
+          <div id="dashboard-page" class="page active">
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="stat-icon temp">
+                  <i class="fas fa-temperature-high"></i>
+                </div>
+                <div class="stat-info">
+                  <h3>Temperature</h3>
+                  <p class="stat-value" id="tempValue">22.5°C</p>
+                  <span class="stat-label">Optimal Range</span>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon humidity">
+                  <i class="fas fa-tint"></i>
+                </div>
+                <div class="stat-info">
+                  <h3>Humidity</h3>
+                  <p class="stat-value" id="humidityValue">65%</p>
+                  <span class="stat-label">Normal Level</span>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon water">
+                  <i class="fas fa-water"></i>
+                </div>
+                <div class="stat-info">
+                  <h3>Water Level</h3>
+                  <p class="stat-value" id="waterValue">78%</p>
+                  <span class="stat-label">Tank Capacity</span>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon pump">
+                  <i class="fas fa-pump"></i>
+                </div>
+                <div class="stat-info">
+                  <h3>Mist Pump</h3>
+                  <p class="stat-value">
+                    <span class="badge badge-success" id="pumpStatus">ON</span>
+                  </p>
+                  <span class="stat-label">Active</span>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon led">
+                  <i class="fas fa-lightbulb"></i>
+                </div>
+                <div class="stat-info">
+                  <h3>LED Status</h3>
+                  <p class="stat-value">
+                    <span class="badge badge-success" id="ledStatus">ON</span>
+                  </p>
+                  <span class="stat-label">Active</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="charts-container">
+              <div class="chart-card">
+                <h3>Temperature History</h3>
+                <canvas id="tempChart"></canvas>
+              </div>
+              <div class="chart-card">
+                <h3>Humidity History</h3>
+                <canvas id="humidityChart"></canvas>
+              </div>
+            </div>
+
+            <div class="quick-control">
+              <h3>Quick Control Panel</h3>
+              <div class="control-grid">
+                <div class="control-item">
+                  <label>
+                    <i class="fas fa-pump"></i>
+                    Mist Pump
+                  </label>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="pumpToggle" checked>
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+                <div class="control-item">
+                  <label>
+                    <i class="fas fa-lightbulb"></i>
+                    LED Light
+                  </label>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="ledToggle" checked>
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+                <div class="control-item">
+                  <label>
+                    <i class="fas fa-fan"></i>
+                    Fan
+                  </label>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="fanToggle">
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+                <div class="control-item">
+                  <label>
+                    <i class="fas fa-snowflake"></i>
+                    Cooling System
+                  </label>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="coolingToggle">
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="device-control-page" class="page">
+            <div class="control-panel">
+              <h3>Device Settings</h3>
+              <form id="deviceForm" class="settings-form">
+                <div class="form-group">
+                  <label for="tempSetpoint">
+                    <i class="fas fa-temperature-high"></i>
+                    Temperature Setpoint (°C)
+                  </label>
+                  <input type="number" id="tempSetpoint" value="23" step="0.5" min="15" max="35">
+                </div>
+                <div class="form-group">
+                  <label for="humiditySetpoint">
+                    <i class="fas fa-tint"></i>
+                    Humidity Setpoint (%)
+                  </label>
+                  <input type="number" id="humiditySetpoint" value="65" step="5" min="30" max="90">
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="ledStart">
+                      <i class="fas fa-clock"></i>
+                      LED Start Time
+                    </label>
+                    <input type="time" id="ledStart" value="06:00">
+                  </div>
+                  <div class="form-group">
+                    <label for="ledEnd">
+                      <i class="fas fa-clock"></i>
+                      LED End Time
+                    </label>
+                    <input type="time" id="ledEnd" value="22:00">
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="mistDuration">
+                      <i class="fas fa-hourglass-half"></i>
+                      Mist Duration (seconds)
+                    </label>
+                    <input type="number" id="mistDuration" value="30" min="10" max="120">
+                  </div>
+                  <div class="form-group">
+                    <label for="mistInterval">
+                      <i class="fas fa-clock"></i>
+                      Mist Interval (minutes)
+                    </label>
+                    <input type="number" id="mistInterval" value="15" min="5" max="60">
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                  <i class="fas fa-save"></i>
+                  Save Settings
+                </button>
+              </form>
+            </div>
+
+            <div class="device-status">
+              <h3>Real-Time Device Status</h3>
+              <div class="status-grid">
+                <div class="status-item">
+                  <span class="status-label">
+                    <i class="fas fa-pump"></i>
+                    Mist Pump
+                  </span>
+                  <span class="badge badge-success">ACTIVE</span>
+                </div>
+                <div class="status-item">
+                  <span class="status-label">
+                    <i class="fas fa-lightbulb"></i>
+                    LED Light
+                  </span>
+                  <span class="badge badge-success">ACTIVE</span>
+                </div>
+                <div class="status-item">
+                  <span class="status-label">
+                    <i class="fas fa-fan"></i>
+                    Fan
+                  </span>
+                  <span class="badge badge-danger">INACTIVE</span>
+                </div>
+                <div class="status-item">
+                  <span class="status-label">
+                    <i class="fas fa-snowflake"></i>
+                    Cooling System
+                  </span>
+                  <span class="badge badge-danger">INACTIVE</span>
+                </div>
+                <div class="status-item">
+                  <span class="status-label">
+                    <i class="fas fa-thermometer-half"></i>
+                    Temperature Sensor
+                  </span>
+                  <span class="badge badge-success">ONLINE</span>
+                </div>
+                <div class="status-item">
+                  <span class="status-label">
+                    <i class="fas fa-tint"></i>
+                    Humidity Sensor
+                  </span>
+                  <span class="badge badge-success">ONLINE</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="automation-page" class="page">
+            <div class="automation-container">
+              <h3>Automation Rules</h3>
+              <div class="table-container">
+                <table class="data-table" id="rulesTable">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Condition</th>
+                      <th>Action</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>1</td>
+                      <td>IF temperature > 24°C</td>
+                      <td>THEN cooling ON</td>
+                      <td><span class="badge badge-success">ACTIVE</span></td>
+                      <td>
+                        <button class="btn-icon btn-danger" onclick="deleteRule(this)">
+                          <i class="fas fa-trash"></i>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>2</td>
+                      <td>IF humidity &lt; 50%</td>
+                      <td>THEN mist pump ON</td>
+                      <td><span class="badge badge-success">ACTIVE</span></td>
+                      <td>
+                        <button class="btn-icon btn-danger" onclick="deleteRule(this)">
+                          <i class="fas fa-trash"></i>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>3</td>
+                      <td>IF water level &lt; 20%</td>
+                      <td>THEN send alert</td>
+                      <td><span class="badge badge-success">ACTIVE</span></td>
+                      <td>
+                        <button class="btn-icon btn-danger" onclick="deleteRule(this)">
+                          <i class="fas fa-trash"></i>
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="add-rule-form">
+                <h3>Create New Rule</h3>
+                <form id="ruleForm">
+                  <div class="form-group">
+                    <label for="ruleCondition">
+                      <i class="fas fa-question-circle"></i>
+                      Condition
+                    </label>
+                    <input type="text" id="ruleCondition" placeholder="e.g., IF temperature > 26°C" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="ruleAction">
+                      <i class="fas fa-bolt"></i>
+                      Action
+                    </label>
+                    <input type="text" id="ruleAction" placeholder="e.g., THEN fan ON" required>
+                  </div>
+                  <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-plus"></i>
+                    Add Rule
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <div id="analytics-page" class="page">
+            <div class="analytics-controls">
+              <h3>Data Analytics</h3>
+              <div class="analytics-toolbar">
+                <div class="date-range">
+                  <label>
+                    <i class="fas fa-calendar"></i>
+                    From:
+                  </label>
+                  <input type="date" id="dateFrom" value="2025-11-08">
+                  <label>To:</label>
+                  <input type="date" id="dateTo" value="2025-11-15">
+                </div>
+                <button class="btn btn-secondary" onclick="downloadCSV()">
+                  <i class="fas fa-download"></i>
+                  Download CSV
+                </button>
+              </div>
+            </div>
+
+            <div class="analytics-charts">
+              <div class="chart-card">
+                <h3>Temperature History</h3>
+                <canvas id="analyticsTempChart"></canvas>
+              </div>
+              <div class="chart-card">
+                <h3>Humidity History</h3>
+                <canvas id="analyticsHumidityChart"></canvas>
+              </div>
+              <div class="chart-card full-width">
+                <h3>Pump Activity Timeline</h3>
+                <canvas id="pumpActivityChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div id="alerts-page" class="page">
+            <div class="alerts-container">
+              <h3>System Alerts</h3>
+              <div class="table-container">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Type</th>
+                      <th>Timestamp</th>
+                      <th>Message</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><span class="badge badge-danger">CRITICAL</span></td>
+                      <td>2025-11-15 10:23:45</td>
+                      <td>Water level critically low (15%)</td>
+                    </tr>
+                    <tr>
+                      <td><span class="badge badge-warning">WARNING</span></td>
+                      <td>2025-11-15 09:15:22</td>
+                      <td>Temperature exceeded threshold (25.5°C)</td>
+                    </tr>
+                    <tr>
+                      <td><span class="badge badge-success">INFO</span></td>
+                      <td>2025-11-15 08:00:00</td>
+                      <td>LED lights activated automatically</td>
+                    </tr>
+                    <tr>
+                      <td><span class="badge badge-warning">WARNING</span></td>
+                      <td>2025-11-15 07:45:10</td>
+                      <td>Humidity dropped below setpoint (48%)</td>
+                    </tr>
+                    <tr>
+                      <td><span class="badge badge-success">INFO</span></td>
+                      <td>2025-11-15 07:30:00</td>
+                      <td>Mist cycle completed successfully</td>
+                    </tr>
+                    <tr>
+                      <td><span class="badge badge-success">INFO</span></td>
+                      <td>2025-11-15 06:00:00</td>
+                      <td>System startup completed</td>
+                    </tr>
+                    <tr>
+                      <td><span class="badge badge-danger">CRITICAL</span></td>
+                      <td>2025-11-14 23:50:15</td>
+                      <td>Pump malfunction detected</td>
+                    </tr>
+                    <tr>
+                      <td><span class="badge badge-warning">WARNING</span></td>
+                      <td>2025-11-14 20:30:00</td>
+                      <td>Fan speed reduced due to low temperature</td>
+                    </tr>
+                    <tr>
+                      <td><span class="badge badge-success">INFO</span></td>
+                      <td>2025-11-14 18:00:00</td>
+                      <td>Daily maintenance check completed</td>
+                    </tr>
+                    <tr>
+                      <td><span class="badge badge-success">INFO</span></td>
+                      <td>2025-11-14 12:00:00</td>
+                      <td>All sensors operating normally</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div id="login-page" class="page">
+            <div class="login-container">
+              <div class="login-box">
+                <div class="login-header">
+                  <i class="fas fa-leaf"></i>
+                  <h2>Saffron Aeroponics</h2>
+                  <p>Control System Login</p>
+                </div>
+                <form id="loginForm">
+                  <div class="form-group">
+                    <label for="email">
+                      <i class="fas fa-envelope"></i>
+                      Email Address
+                    </label>
+                    <input type="email" id="email" placeholder="admin@saffron.io" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="password">
+                      <i class="fas fa-lock"></i>
+                      Password
+                    </label>
+                    <input type="password" id="password" placeholder="Enter your password" required>
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Login
+                  </button>
+                </form>
+                <div class="login-footer">
+                  <a href="#">Forgot Password?</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
